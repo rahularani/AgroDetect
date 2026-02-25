@@ -8,8 +8,11 @@ import numpy as np
 from transformers import AutoImageProcessor
 
 # Load trained model
-MODEL_PATH = "model/trained_model.pth"
-CONFIG_PATH = "model/trained_config.json"
+# Robust Path Handling for Deployment
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.path.join(BASE_DIR, "model", "trained_model.pth")
+CONFIG_PATH = os.path.join(BASE_DIR, "model", "trained_config.json")
+
 MODEL_LOADED = False
 model = None
 transform = None

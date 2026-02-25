@@ -27,10 +27,12 @@ def find_similar_images(uploaded_image, predicted_label, processor, top_k: int =
     """Find similar images from the dataset"""
     similar_images: List[Dict[str, Any]] = []
     
+    # Standardize paths for deployment
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     dataset_paths = [
-        "dataset/test",
-        "dataset/train",
-        "dataset/valid"
+        os.path.join(BASE_DIR, "dataset", "test"),
+        os.path.join(BASE_DIR, "dataset", "train"),
+        os.path.join(BASE_DIR, "dataset", "valid")
     ]
     
     for dataset_path in dataset_paths:
