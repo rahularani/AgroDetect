@@ -1,0 +1,9 @@
+streamlit
+torch
+torchvision
+transformers
+numpy
+pillow
+kaggle
+scikit-learn
+tqdm

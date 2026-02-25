@@ -1,0 +1,220 @@
+/* ============================================
+   AgroDetect AI — Premium Dark Theme (FINAL FIX)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+    --bg-dark: #0a0f0a;
+    --bg-surface: #111a11;
+    --bg-card: rgba(20, 35, 20, .6);
+    --bg-card-hover: rgba(30, 50, 30, .75);
+    --glass-border: rgba(76, 175, 80, .15);
+    --glass-border-hover: rgba(76, 175, 80, .35);
+    --accent: #4CAF50;
+    --accent-light: #81C784;
+    --accent-glow: rgba(76, 175, 80, .4);
+    --accent-gradient: linear-gradient(135deg, #2E7D32, #66BB6A);
+    --hero-gradient: linear-gradient(135deg, #1b5e20, #2E7D32, #43A047, #66BB6A);
+    --text-primary: #e8f5e9;
+    --text-secondary: #a5d6a7;
+    --text-muted: #6b8e6b;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, .4);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, .5);
+    --shadow-glow: 0 0 20px var(--accent-glow);
+    --transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ---------- Global ---------- */
+.stApp {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+/* SAFE FONT SCOPE */
+.main .block-container,
+.eco-card,
+.hero-section,
+.result-diagnosis,
+[data-testid="stSidebar"] {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.main .block-container {
+    padding: 2rem 3rem 4rem !important;
+    max-width: 1200px !important;
+}
+
+/* ---------- Show Sidebar Button (Header) Safely ---------- */
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+[data-testid="stHeader"] button {
+    color: var(--text-primary) !important;
+}
+
+#MainMenu,
+footer {
+    visibility: hidden;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+/* ---------- Animation ---------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0d160d, #0a120a) !important;
+    border-right: 1px solid var(--glass-border);
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+    background: var(--hero-gradient);
+    background-size: 300% 300%;
+    padding: 70px 40px;
+    border-radius: var(--radius-xl);
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeInUp .6s ease both;
+    transform: translateZ(0);
+}
+
+.hero-title {
+    font-size: 52px !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+}
+
+.hero-subtitle {
+    font-size: 20px !important;
+    color: rgba(255, 255, 255, .85) !important;
+}
+
+/* ---------- Glass Cards ---------- */
+.eco-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    animation: fadeInUp .5s ease both;
+    transition: var(--transition);
+}
+
+.eco-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--glass-border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- Buttons ---------- */
+.stButton {
+    width: 100%;
+}
+
+.stButton>button {
+    width: 100%;
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 32px;
+    color: #fff;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.stButton>button:hover {
+    box-shadow: var(--shadow-glow), var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* ---------- File Uploader ---------- */
+[data-testid="stFileUploader"] {
+    background: var(--bg-card);
+    border: 2px dashed var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+/* ---------- Expander ---------- */
+[data-testid="stExpander"] {
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+}
+
+/* ---------- Prediction ---------- */
+.result-diagnosis {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    animation: fadeInUp .5s ease both;
+}
+
+.result-label {
+    font-size: 28px !important;
+    font-weight: 700;
+}
+
+/* ---------- Image Styling ---------- */
+[data-testid="stImage"] img,
+[data-testid="stImage"] picture img {
+    border-radius: var(--radius-md);
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:768px) {
+
+    .eco-card,
+    .result-diagnosis {
+        backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+        font-size: 34px !important;
+    }
+}
+
+@media(max-width:480px) {
+
+    .main .block-container {
+        padding: 1rem .8rem 2rem !important;
+    }
+
+    .hero-title {
+        font-size: 28px !important;
+    }
+
+    .eco-card {
+        padding: 16px;
+    }
+}
